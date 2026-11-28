@@ -188,6 +188,20 @@ before removing old configuration. Home Manager generations can be listed with
 `home-manager generations` and an older generation's `activate` script run to
 roll back managed files. Restore your own backups for pre-Home-Manager files.
 
+### Firefox
+
+The Nix Firefox package uses the built-in Dark theme, vertical tabs, a hidden
+bookmarks toolbar, and a quieter New Tab page and address bar, matching the
+Arch setup. It installs Dark Reader, uBlock Origin, and Vimium from Mozilla
+Add-ons on startup. Home Manager does not copy or replace your Firefox profiles,
+bookmarks, passwords, or extension settings.
+
+After switching, quit the running browser and launch
+`~/.nix-profile/bin/firefox` to make sure you open the Nix version.
+Use `about:policies` to see the settings applied at startup. Keep the Arch and
+Nix profiles separate: an older Nix Firefox may not open a profile last used
+by a newer Arch Firefox.
+
 ### Arch migration backups
 
 The original files from the 2026-11-15 migration are preserved locally:
