@@ -192,7 +192,7 @@ roll back managed files. Restore your own backups for pre-Home-Manager files.
 
 The Nix Firefox package defaults to the built-in Dark theme, visible vertical tabs, a hidden
 bookmarks toolbar, and a quieter New Tab page and address bar, matching the
-Arch setup. It installs Dark Reader, uBlock Origin, and Vimium from Mozilla
+Arch setup. It installs Bitwarden, Dark Reader, uBlock Origin, and Vimium from Mozilla
 Add-ons on startup. Home Manager does not copy or replace your Firefox profiles,
 bookmarks, passwords, or extension settings.
 
