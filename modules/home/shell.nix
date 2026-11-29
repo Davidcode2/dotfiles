@@ -14,7 +14,10 @@
       vi = "nvim";
       "cd.." = "cd ..";
       "cd..." = "cd ../..";
-      ll = "ls -l";
+      ls = "ls --color=auto --group-directories-first";
+      ll = "ls -lh";
+      la = "ls -A";
+      grep = "grep --color=auto";
       notes = "nvim $HOME/documents/notes/index.md";
       todo = "nvim $HOME/documents/notes/todo.md";
       mux = "tmuxinator";
@@ -22,9 +25,15 @@
     initContent = ''
       setopt autocd
       bindkey -v
-      autoload -U colors && colors
       setopt prompt_subst
-      PROMPT='%F{cyan}$(git branch --show-current 2>/dev/null)%F{111}%m:%F{2}%~ $%f '
+      function prompt_git_branch {
+        local branch
+        branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || return 0
+        # Escape percent signs so branch names can't inject prompt formatting.
+        printf '%%F{cyan} %s%%f ' "''${branch//\%/%%}"
+      }
+      PROMPT='$(prompt_git_branch)%F{magenta}%m%f:%B%~%b %(?.%F{green}.%F{red})%#%f '
+      zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
       autoload -U edit-command-line
       zle -N edit-command-line
       bindkey -M vicmd '^v' edit-command-line
@@ -42,6 +51,7 @@
       [[ -r "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
     '';
   };
+  programs.dircolors.enable = true;
   programs.fzf.enable = true;
   programs.fzf.defaultOptions = [ "--layout=reverse" "--height=40%" ];
   home.packages = [ pkgs.zsh ];
