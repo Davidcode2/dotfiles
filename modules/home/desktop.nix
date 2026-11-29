@@ -1,5 +1,6 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, nixpkgs-unstable, ... }:
 let
+  browserPkgs = nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   firefoxFontConfig = pkgs.writeText "firefox-fonts.conf" ''
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -9,7 +10,7 @@ let
       <dir prefix="xdg">fonts</dir>
       <dir>~/.fonts</dir>
       <cachedir prefix="xdg">fontconfig</cachedir>
-      <include>${pkgs.fontconfig.out}/etc/fonts/conf.d</include>
+      <include>${browserPkgs.fontconfig.out}/etc/fonts/conf.d</include>
     </fontconfig>
   '';
 in
@@ -31,7 +32,7 @@ in
     '';
     programs.firefox = {
       enable = true;
-      package = pkgs.firefox.overrideAttrs (old: lib.optionalAttrs config.targets.genericLinux.enable {
+      package = browserPkgs.firefox.overrideAttrs (old: lib.optionalAttrs config.targets.genericLinux.enable {
         # Keep the host fonts, but use rules compatible with Nix's Fontconfig.
         makeWrapperArgs = old.makeWrapperArgs ++ [
           "--set" "FONTCONFIG_FILE" "${firefoxFontConfig}"
@@ -39,7 +40,7 @@ in
       });
 
       # Apply settings only to the Nix package, without managing profiles.ini
-      # or sharing a profile with the newer Arch Firefox.
+      # or sharing a profile with Arch Firefox.
       policies = {
         Preferences = lib.mapAttrs (_: Value: { inherit Value; Status = "user"; }) {
           "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
