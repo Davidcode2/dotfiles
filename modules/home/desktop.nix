@@ -1,4 +1,18 @@
 { config, lib, pkgs, ... }:
+let
+  firefoxFontConfig = pkgs.writeText "firefox-fonts.conf" ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <dir>/usr/share/fonts</dir>
+      <dir>/usr/local/share/fonts</dir>
+      <dir prefix="xdg">fonts</dir>
+      <dir>~/.fonts</dir>
+      <cachedir prefix="xdg">fontconfig</cachedir>
+      <include>${pkgs.fontconfig.out}/etc/fonts/conf.d</include>
+    </fontconfig>
+  '';
+in
 {
   options.dotfiles.wayland.enable = lib.mkEnableOption "the Sway desktop profile";
 
@@ -17,6 +31,12 @@
     '';
     programs.firefox = {
       enable = true;
+      package = pkgs.firefox.overrideAttrs (old: lib.optionalAttrs config.targets.genericLinux.enable {
+        # Keep the host fonts, but use rules compatible with Nix's Fontconfig.
+        makeWrapperArgs = old.makeWrapperArgs ++ [
+          "--set" "FONTCONFIG_FILE" "${firefoxFontConfig}"
+        ];
+      });
 
       # Apply settings only to the Nix package, without managing profiles.ini
       # or sharing a profile with the newer Arch Firefox.
@@ -26,6 +46,7 @@
           "layout.css.prefers-color-scheme.content-override" = 0;
           "sidebar.revamp" = true;
           "sidebar.verticalTabs" = true;
+          "sidebar.visibility" = "always-show";
           "browser.toolbars.bookmarks.visibility" = "never";
           "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
           "browser.newtabpage.activity-stream.feeds.topsites" = false;

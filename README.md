@@ -190,7 +190,7 @@ roll back managed files. Restore your own backups for pre-Home-Manager files.
 
 ### Firefox
 
-The Nix Firefox package uses the built-in Dark theme, vertical tabs, a hidden
+The Nix Firefox package defaults to the built-in Dark theme, visible vertical tabs, a hidden
 bookmarks toolbar, and a quieter New Tab page and address bar, matching the
 Arch setup. It installs Dark Reader, uBlock Origin, and Vimium from Mozilla
 Add-ons on startup. Home Manager does not copy or replace your Firefox profiles,
@@ -201,6 +201,9 @@ After switching, quit the running browser and launch
 Use `about:policies` to see the settings applied at startup. Keep the Arch and
 Nix profiles separate: an older Nix Firefox may not open a profile last used
 by a newer Arch Firefox.
+If an existing Nix profile keeps its old theme, enable **Dark** once under
+`about:addons` → **Themes**. On Arch, the Nix Firefox launcher uses the
+Fontconfig rules shipped with Nix while still loading your system and user fonts.
 
 ### Arch migration backups
 
