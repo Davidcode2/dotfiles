@@ -53,6 +53,7 @@ exec swayidle -w \
 exec udiskie &
 exec dunst
 exec --no-startup-id nm-applet
+exec --no-startup-id blueman-applet
 
 ### Input configuration
 #
