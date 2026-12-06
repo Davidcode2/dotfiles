@@ -4,7 +4,7 @@
     "spacing": 0,
     "modules-left": ["sway/workspaces"], 
     "modules-center": [],
-    "modules-right": ["custom/timer", "battery","backlight", "pulseaudio", "network", "clock", "tray"],
+    "modules-right": ["custom/timer", "battery", "backlight", "pulseaudio", "bluetooth", "network", "clock", "tray"],
 
     "sway/workspaces": {
       "format": "{icon}",
@@ -54,6 +54,16 @@
     "backlight": {
         "format": "{icon} {percent}%",
         "format-icons": ["", "", "", "", "", "", "", "", ""],
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "Bluetooth: {num_connections} connected",
+        "on-click": "blueman-manager"
     },
     
     "network": {
