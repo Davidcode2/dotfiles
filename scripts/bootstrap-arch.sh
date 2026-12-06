@@ -29,12 +29,12 @@ fi
 
 packages=(
   base-devel sudo git openssh ca-certificates networkmanager nix docker docker-compose docker-buildx
-  tailscale cups pipewire pipewire-pulse wireplumber
+  tailscale cups pipewire pipewire-pulse wireplumber bluez
   xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
   xorg-xwayland polkit udisks2 swaybg zsh
 )
 sudo pacman -Syu --needed "${packages[@]}"
-sudo systemctl enable --now NetworkManager.service nix-daemon.socket docker.socket tailscaled.service cups.socket
+sudo systemctl enable --now NetworkManager.service nix-daemon.socket docker.socket tailscaled.service cups.socket bluetooth.service
 sudo usermod -s /usr/bin/zsh "$USER"
 nix --extra-experimental-features 'nix-command flakes' store ping --store daemon
 

@@ -21,7 +21,7 @@ cd ~/dotfiles
 ```
 
 The script upgrades Arch packages, installs the system baseline, enables
-NetworkManager, Nix, Docker, Tailscale and CUPS sockets/services, then builds
+NetworkManager, Nix, Docker, Tailscale, CUPS and Bluetooth sockets/services, then builds
 and activates the pinned Home Manager profile. It can be rerun. Downloads and
 builds may take significant time, particularly on the first run. It does not
 configure a bootloader, drivers, Wi-Fi credentials, printer, or display manager.
@@ -35,7 +35,7 @@ back in. Docker group membership grants effectively root-level privileges.
 Without it, use `sudo docker`; Arch's Compose and Buildx plugins are installed
 for sudo workflows, while the user profile links the Nix-pinned plugins.
 
-System packages/services such as sudo, systemd, Docker Engine, PipeWire and
+System packages/services such as sudo, systemd, Docker Engine, PipeWire, Bluetooth and
 NetworkManager are owned by Arch. Nix manages user tools including OpenSSH,
 Node 24, Python, Rust, .NET 10, kubectl, Terraform, Ansible, Typst, OpenCode,
 PostgreSQL tools and the selected desktop applications. Nixpkgs' Terraform is
@@ -43,6 +43,21 @@ unfree, so the flake permits that package specifically. Compose and Buildx are
 linked as user Docker CLI plugins. The lock file pins Nix inputs; Arch packages
 follow the rolling Arch repositories and are not version-pinned. Project-specific
 Nix development shells can provide different language or CLI versions.
+
+### Bluetooth pairing
+
+Home Manager installs `bluetoothctl` from BlueZ. On an existing Arch installation,
+install and enable the system daemon separately (the bootstrap does this on fresh
+installations):
+
+```sh
+sudo pacman -S --needed bluez
+sudo systemctl enable --now bluetooth.service
+```
+
+Run `bluetoothctl`, then enter `power on`, `agent on`, `default-agent` and
+`scan on`. When the device appears, use `pair ADDRESS`, `trust ADDRESS` and
+`connect ADDRESS`. If the adapter is blocked, check `rfkill list bluetooth`.
 
 Restore kubeconfig, cloud/API credentials, browser
 and mail profiles, documents and wallpaper from secure backups separately. Do
