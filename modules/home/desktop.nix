@@ -21,7 +21,7 @@ in
     home.packages = with pkgs; [
       waybar wofi wl-clipboard cliphist
       dunst networkmanagerapplet udiskie grim slurp playerctl brightnessctl
-      pavucontrol pulseaudio libnotify feh bluez
+      pavucontrol pulseaudio libnotify feh bluez blueman
       nerd-fonts.inconsolata
       (callPackage ./waybar-timer.nix { })
     ];

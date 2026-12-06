@@ -46,7 +46,9 @@ Nix development shells can provide different language or CLI versions.
 
 ### Bluetooth pairing
 
-Home Manager installs `bluetoothctl` from BlueZ. On an existing Arch installation,
+Home Manager installs Blueman for graphical pairing and `bluetoothctl` from
+BlueZ for the terminal. Launch **Bluetooth Manager** from the application menu
+or run `blueman-manager`. On an existing Arch installation,
 install and enable the system daemon separately (the bootstrap does this on fresh
 installations):
 
