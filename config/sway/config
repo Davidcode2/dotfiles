@@ -35,7 +35,7 @@ include ~/.config/sway/outputs.conf
 
 ### Clipboard config
 exec wl-paste --watch cliphist store
-bindsym Mod4+v exec cliphist list | wofi -S dmenu | cliphist decode | wl-copy
+bindsym Mod4+v exec cliphist list | wofi -S dmenu -D allow_images=false | cliphist decode | wl-copy
 
 ### Idle configuration
 #

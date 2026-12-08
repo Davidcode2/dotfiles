@@ -1,77 +1,106 @@
+/* Gruvbox Material: warm paper text, forest-green focus, muted earth surfaces. */
+* {
+  font-family: "Inconsolata Nerd Font", "Inconsolata", sans-serif;
+  font-size: 20px;
+}
+
 window {
-  margin:	0px;
-  padding: 0px;
-	background-image: linear-gradient(#ff8a00, #e52e71, rgba(24,24,24,0.9), rgba(24,24,24,0.9), rgba(24,24,24,0.9), rgba(24,24,24,0.9), rgba(24,24,24,0.9));
-  color: snow;
-  opacity: 0.95
+  margin: 0;
+  padding: 0;
+  color: #d4be98;
+  background-color: rgba(40, 40, 40, 0.97);
+  border: 1px solid #504945;
+  border-radius: 12px;
 }
 
 #outer-box {
+  padding: 18px;
 }
 
 #input {
-  font-size: 22px;
-  opacity: 1;
-  margin: 40px;
-  padding: 10px;
-  border: none;
-  outline: none;
-  background-color: rgba(24,24,24,0.7);
-  color: lightgray;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  color: #ebdbb2;
+  background-color: #32302f;
+  border: 1px solid #504945;
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 #input:focus {
-  border: none;
-  outline: none;
-}
-
-#input:active {
-  border: none;
-  outline: none;
-}
-
-#input:focus-visible {
-  border: none;
-  outline: none;
+  border-color: #89b482;
+  box-shadow: none;
 }
 
 #scroll {
-  font-size: 18px;
-	background-color: rgba(24,24,24,0.2);
-  list-style: none;
-  padding: 10px 0px;
-  opacity: 0.7;
+  margin: 0;
+  background-color: transparent;
 }
 
 #inner-box {
-  padding: 20px;
-}
-
-#entry:selected {
-  background-color: rgba(26,26,28,0.9);
-  border-radius: 1rem;
-  border: none;
+  padding: 0;
 }
 
 #entry {
-  border-radius: 1rem;
-  padding: 10px;
+  min-height: 32px;
+  margin: 2px 0;
+  padding: 5px 12px;
+  color: #d4be98;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
 }
 
-#entry:active {
-  border: none;
-  outline: none;
-  border-radius: 1rem;
+/* Apps with desktop actions use an expander; remove GTK's extra header padding. */
+expander > title {
+  padding: 0;
+  min-height: 32px;
 }
 
-#entry:focus {
-  border: none;
-  outline: none;
-  border-radius: 1rem;
+expander > title > arrow {
+  color: #a9b665;
+  min-width: 12px;
+  min-height: 12px;
+  margin-right: 8px;
 }
 
+/* Desktop actions sit inside the selected app, rather than a GTK white list. */
+expander list {
+  margin: 8px 0 2px 20px;
+  padding: 4px;
+  background-color: #282e29;
+  border: 1px solid #505c50;
+  border-radius: 7px;
+}
+
+expander list #entry {
+  margin: 1px 0;
+  padding: 5px 8px;
+  color: #d4be98;
+}
+
+expander list #entry:hover,
+expander list #entry:selected {
+  color: #ebdbb2;
+  background-color: #505c50;
+  border-color: transparent;
+}
+
+#img {
+  min-width: 30px;
+  min-height: 30px;
+  margin-right: 12px;
+}
+
+#entry:selected {
+  color: #ebdbb2;
+  background-color: #3c4841;
+  border-color: #596957;
+}
+
+#entry:focus,
+#entry:active,
 #entry:focus-visible {
-  border: none;
   outline: none;
-  border-radius: 1rem;
+  box-shadow: none;
 }
