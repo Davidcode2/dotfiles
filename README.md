@@ -229,18 +229,33 @@ Fontconfig rules shipped with Nix while still loading your system and user fonts
 | `<leader>as` | Send the current paragraph or visual selection to OpenCode. |
 | `<leader>at` | Hide or reveal the current note's OpenCode answers. |
 | `<leader>ax` | Interrupt the current note's OpenCode request. |
+| `<leader>aa` | Open the OpenCode action palette in Telescope. |
 | `<leader>fw` | Pick a named site or enter a URL to open in Chromium app mode. |
 | `<leader>mi` / `<leader>mf` | List or search your inbox on demand. |
 | Visual `<leader>ms` | Copy the selection into a mail draft. Fill in `To` and `Subject`, then use `<leader>ms` again or `:WorkMailSend` to review and confirm delivery. |
 
 Use the same note for OpenCode follow-ups. The answer split has no prompt field,
-and hiding it does not stop the current response. Each note keeps its own
-conversation while Neovim is open. A slowly pulsing `⋮` in the note's gutter
-shows OpenCode is working and disappears when the answer starts streaming.
-Configure your provider in OpenCode as usual.
-If OpenCode needs a permission or an answer to a tool question, Neovim reports
-that it is waiting. Interrupt it from the note, or handle the request in the
-regular OpenCode interface by opening the `Neovim note` session.
+and hiding it does not stop the current response. A slowly pulsing `⋮` in the
+note's gutter shows OpenCode is working and disappears when the answer starts
+streaming. Each note keeps its own session binding while Neovim is open. Use
+the palette to create or resume a session, fork the whole conversation or fork
+before a particular prompt, switch model, variant or agent, connect and
+disconnect MCP servers, run project commands, and activate skills. New note
+sessions default to the plan agent. Switching or forking rebinds the current
+note; its next prompt goes to the selected session. OpenCode stores the
+sessions, so you can resume them after restarting Neovim.
+
+**Browse native OpenCode commands in Telescope** opens the same session in a
+Neovim terminal tab and lists OpenCode's live reachable commands, including
+commands registered by TUI plugins. Selecting a command hands it to OpenCode;
+any resulting dialog stays in the terminal. To reopen the Telescope picker
+there, leave terminal mode with `<C-\><C-n>` and press `<leader>aa`. A session
+switch made inside the native TUI changes that tab; use **Switch session** in
+the note palette to change where the note sends its prompts.
+
+If Neovim reports a pending permission or question, choose **Open native
+OpenCode** from the note palette to handle it in the same session. Provider
+sign-in and MCP setup or authentication also use OpenCode's native screens.
 
 Add your own URLs under `~/.config/work-launcher/links.json`, for example
 `{"Docs":"https://example.com/docs"}`. Use `:WorkLauncher https://example.com`

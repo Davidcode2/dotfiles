@@ -15,8 +15,8 @@
   xdg.dataFile."nvim/dotfiles-plugins/opencode.nvim".source = pkgs.fetchFromGitHub {
     owner = "Davidcode2";
     repo = "opencode.nvim";
-    rev = "c2e03cafd7ea5a5391dbdbc61ad7a7713cbc57a4";
-    hash = "sha256-QIfl8Fbt8fcvABoJAGd2ZmRhgWrNDtyXHdTmqmij0B0=";
+    rev = "5d358f5ba5da83fe4e7d5ddb042832c03a9596ba";
+    hash = "sha256-8vbRd82yG36wax3cHnZwc2ma9gXQuRag8l3E5FeaYak=";
   };
   home.activation.seedLazyLock = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     $DRY_RUN_CMD mkdir -p "${config.xdg.dataHome}/nvim"

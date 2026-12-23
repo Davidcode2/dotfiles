@@ -15,7 +15,15 @@ return {
   {
     name = "work-opencode.nvim",
     dir = vim.fn.stdpath("data") .. "/dotfiles-plugins/opencode.nvim",
+    dependencies = { "nvim-telescope/telescope.nvim" },
     keys = {
+      {
+        "<leader>aa",
+        function()
+          require("config.work-opencode-menu").open(note.origin())
+        end,
+        desc = "OpenCode actions",
+      },
       { "<leader>as", send, mode = { "n", "x" }, desc = "Send note text to OpenCode" },
       {
         "<leader>at",

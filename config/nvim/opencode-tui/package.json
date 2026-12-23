@@ -1,0 +1,6 @@
+{
+  "name": "dotfiles-opencode-telescope",
+  "private": true,
+  "type": "module",
+  "exports": { "./tui": "./tui.js" }
+}
