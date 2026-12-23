@@ -222,6 +222,35 @@ If an existing Nix profile keeps its old theme, enable **Dark** once under
 `about:addons` → **Themes**. On Arch, the Nix Firefox launcher uses the
 Fontconfig rules shipped with Nix while still loading your system and user fonts.
 
+### Neovim work setup
+
+| Key | Action |
+| --- | --- |
+| `<leader>as` | Send the current paragraph or visual selection to OpenCode. |
+| `<leader>at` | Hide or reveal the current note's OpenCode answers. |
+| `<leader>ax` | Interrupt the current note's OpenCode request. |
+| `<leader>fw` | Pick a named site or enter a URL to open in Chromium app mode. |
+| `<leader>mi` / `<leader>mf` | List or search your inbox on demand. |
+| Visual `<leader>ms` | Copy the selection into a mail draft. Fill in `To` and `Subject`, then use `<leader>ms` again or `:WorkMailSend` to review and confirm delivery. |
+
+Use the same note for OpenCode follow-ups. The answer split has no prompt field,
+and hiding it does not stop the current response. Each note keeps its own
+conversation while Neovim is open. Configure your provider in OpenCode as usual.
+If OpenCode needs a permission or an answer to a tool question, Neovim reports
+that it is waiting. Interrupt it from the note, or handle the request in the
+regular OpenCode interface by opening the `Neovim note` session.
+
+Add your own URLs under `~/.config/work-launcher/links.json`, for example
+`{"Docs":"https://example.com/docs"}`. Use `:WorkLauncher https://example.com`
+or `work-browser https://example.com` to open a URL directly. Chromium keeps
+these app logins in a dedicated profile.
+
+Set up your work account with `himalaya` and verify it with
+`himalaya account check` before opening mail in Neovim. Mail uses your default
+Himalaya account unless `vim.g.work_mail_account` names another. In the inbox,
+press Enter to read a message, `/` to search (for example `subject project`),
+and `q` to close the view. Reading leaves the message's read status alone.
+
 ### Arch migration backups
 
 The original files from the 2026-11-15 migration are preserved locally:

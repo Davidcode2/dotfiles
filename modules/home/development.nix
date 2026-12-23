@@ -1,7 +1,8 @@
-{ config, lib, pkgs, ... }: {
+{ config, lib, pkgs, nixpkgs-unstable, ... }: {
   home.packages = with pkgs; [
     tmuxinator tree-sitter gcc gnumake unzip curl
     nodejs_24 python3 rust-analyzer lua-language-server nixd
+    nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.himalaya
   ];
   programs.neovim = {
     enable = true;
@@ -10,6 +11,12 @@
   xdg.configFile.nvim = {
     source = ../../config/nvim;
     recursive = true;
+  };
+  xdg.dataFile."nvim/dotfiles-plugins/opencode.nvim".source = pkgs.fetchFromGitHub {
+    owner = "Davidcode2";
+    repo = "opencode.nvim";
+    rev = "d198be1060e1ac00791d2aa26b7ba3ed763537fd";
+    hash = "sha256-tnZyP9qUsUr93sXY0AjPQ9EPE601u9mGBdMub1Nn2HU=";
   };
   home.activation.seedLazyLock = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     $DRY_RUN_CMD mkdir -p "${config.xdg.dataHome}/nvim"
