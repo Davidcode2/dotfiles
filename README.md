@@ -235,7 +235,9 @@ Fontconfig rules shipped with Nix while still loading your system and user fonts
 
 Use the same note for OpenCode follow-ups. The answer split has no prompt field,
 and hiding it does not stop the current response. Each note keeps its own
-conversation while Neovim is open. Configure your provider in OpenCode as usual.
+conversation while Neovim is open. A slowly pulsing `⋮` in the note's gutter
+shows OpenCode is working and disappears when the answer starts streaming.
+Configure your provider in OpenCode as usual.
 If OpenCode needs a permission or an answer to a tool question, Neovim reports
 that it is waiting. Interrupt it from the note, or handle the request in the
 regular OpenCode interface by opening the `Neovim note` session.
